@@ -59,7 +59,7 @@ sudo ./pki.py root sign /root/pki/csr/intermediate-ca.csr -f -s intermediate-ca
 Copy the Root CA certificate from `root-ca`:
 
 ```sh
-scp root-ca:/root/pki/certs/ca.crt /root/pki/certs/
+sudo scp root-ca:/root/pki/certs/ca.crt /root/pki/certs/
 ```
 
 Verify the Intermediate CA setup:
@@ -94,13 +94,13 @@ sudo ./pki.py intermediate sign /root/pki/certs/endentity.csr -f -s server
 Copy the Root CA certificate:
 
 ```sh
-scp root-ca:/root/pki/certs/ca.crt /root/pki/certs/
+sudo scp root-ca:/root/pki/certs/ca.crt /root/pki/certs/
 ```
 
 Copy the Intermediate CA certificate:
 
 ```sh
-scp intermediate-ca:/root/pki/certs/intermediate-ca.crt /root/pki/certs/
+sudo scp intermediate-ca:/root/pki/certs/intermediate-ca.crt /root/pki/certs/
 ```
 
 Verify the server certificate and its chain:
@@ -167,7 +167,7 @@ status.
 Copy the Root CA certificate from `root-ca`:
 
 ```sh
-scp root-ca:/root/pki/certs/ca.crt /tmp/root-ca.crt
+sudo scp root-ca:/root/pki/certs/ca.crt /tmp/root-ca.crt
 ```
 
 The client uses this certificate as its trust anchor. It does not need
