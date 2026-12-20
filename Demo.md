@@ -154,7 +154,10 @@ anchor.
   - `/etc/nginx/ssl/endentity.key`
   - `/etc/nginx/ssl/fullchain.crt`
 - Enable the HTTPS virtual host.
-- Restart Nginx.
+- Restart Nginx:
+```
+sudo rc-service nginx restart
+```
 - Check that the HTTPS service is running.
 
 Capture a screenshot showing the Nginx HTTPS configuration and service
