@@ -42,7 +42,7 @@ trust the Root CA certificate.
 Generate the Intermediate CA CSR and send it to the Root CA:
 
 ```sh
-sudo ./pki.py intermediate gencsr -s -f root-ca
+sudo ./pki.py intermediate gencsr -f -s root-ca
 ```
 
 **On `root-ca`:**
@@ -51,7 +51,7 @@ Sign the received CSR and send the certificate back to the
 Intermediate CA:
 
 ```sh
-sudo ./pki.py root sign /root/pki/csr/intermediate-ca.csr -s -f intermediate-ca
+sudo ./pki.py root sign /root/pki/csr/intermediate-ca.csr -f -s intermediate-ca
 ```
 
 **On `intermediate-ca`:**
@@ -78,7 +78,7 @@ the Root CA certificate needed to verify its chain.
 Generate the server CSR and send it to the Intermediate CA:
 
 ```sh
-sudo ./pki.py endentity gencsr -s -f intermediate-ca
+sudo ./pki.py endentity gencsr -f -s intermediate-ca
 ```
 
 **On `intermediate-ca`:**
@@ -86,7 +86,7 @@ sudo ./pki.py endentity gencsr -s -f intermediate-ca
 Sign the received CSR and send the certificate back to `server`:
 
 ```sh
-sudo ./pki.py intermediate sign /root/pki/certs/endentity.csr -s -f server
+sudo ./pki.py intermediate sign /root/pki/certs/endentity.csr -f -s server
 ```
 
 **On `server`:**
