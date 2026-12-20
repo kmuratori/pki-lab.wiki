@@ -86,7 +86,7 @@ sudo ./pki.py endentity gencsr -f -s intermediate-ca
 Sign the received CSR and send the certificate back to `server`:
 
 ```sh
-sudo ./pki.py intermediate sign /root/pki/certs/endentity.csr -f -s server
+sudo ./pki.py intermediate sign /root/pki/csr/endentity.csr -f -s server
 ```
 
 **On `server`:**
