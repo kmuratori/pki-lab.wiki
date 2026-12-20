@@ -132,7 +132,7 @@ Combine the server certificate and Intermediate CA certificate into
 the full chain file:
 
 ```sh
-cat /root/pki/certs/endentity.crt /root/pki/certs/intermediate-ca.crt | sudo tee /etc/nginx/ssl/fullchain.crt >/dev/null
+sudo cat /root/pki/certs/endentity.crt /root/pki/certs/intermediate-ca.crt | sudo tee /etc/nginx/ssl/fullchain.crt >/dev/null
 ```
 
 Set the certificate file permissions:
