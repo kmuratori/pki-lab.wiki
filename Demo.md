@@ -23,16 +23,6 @@ The demo is organized so that it never waits on a missing file:
    Intermediate CA, the Intermediate CA signs the server certificate, then
    Nginx and the Client.
 
-```text
-Phase 1  init everywhere ─────────────────────────────────  (parallel)
-Phase 2  root key+cert │ intermediate key+CSR │ server key+CSR  (parallel)
-Phase 3  Root CA signs the Intermediate CSR, distributes ca.crt
-Phase 4  verify the Intermediate CA
-Phase 5  Intermediate CA signs the server CSR, sends its certificate
-Phase 6  verify the server certificate
-Phase 7  Nginx            Phase 8-9  Client and direct validation
-```
-
 ## 1. Prerequisites
 
 Before starting, ensure that:
