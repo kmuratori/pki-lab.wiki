@@ -26,6 +26,26 @@ for cryptographic operations.
 
 ![PKI architecture](https://raw.githubusercontent.com/<OWNER>/<REPO>/<BRANCH>/docs/images/pki-architecture.png)
 
+The diagram below shows how the four machines relate to each other: who signs
+whom, and who trusts whom.
+
+```mermaid
+flowchart TD
+    Root["Root CA<br/>(trust anchor)"]
+    Inter["Intermediate CA"]
+    Server["Server<br/>(Endentity + Nginx)"]
+    Client["Client"]
+
+    Root -->|"signs Intermediate CSR"| Inter
+    Inter -->|"signs Server CSR"| Server
+    Server -->|"HTTPS: server cert + Intermediate cert"| Client
+    Root -.->|"Root CA cert is trusted by"| Client
+```
+
+- **Solid arrows** show certificate signing and the HTTPS connection.
+- **Dotted arrow** shows trust: the Client only needs the Root CA certificate to
+  validate the whole chain.
+
 See **[Architecture](Architecture)** for the trust hierarchy, VM roles, and
 certificate flow.
 
@@ -120,5 +140,3 @@ This is a practical educational lab. The documentation and screenshots will be
 refined while testing the final end-to-end setup.
 
 ---
-
-
